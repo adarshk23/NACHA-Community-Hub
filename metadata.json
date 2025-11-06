@@ -1,0 +1,8 @@
+{
+  "name": "NACHA Community Hub",
+  "description": "A community application for the NRI Association of Chhattisgarh (NACHA) to connect members by sharing photos, videos, and updates in a modern, mobile-friendly interface.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
