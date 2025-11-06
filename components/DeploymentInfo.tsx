@@ -1,4 +1,3 @@
-
 import React from 'react';
 import Layout from './Layout';
 import { Cloud, Server, Database, Globe } from 'lucide-react';
@@ -53,9 +52,9 @@ const DeploymentInfo: React.FC = () => {
           </div>
           
           <div className="bg-gray-800 p-5 rounded-lg shadow border border-gray-700">
-            <h3 className="font-semibold text-lg text-gray-100">Deployment Regions</h3>
+            <h3 className="font-semibold text-lg text-gray-100">Deployment Region</h3>
             <p className="text-gray-300 text-sm mt-2">
-              You can deploy your Firebase project in regions like <span className="font-semibold text-gray-100">`asia-south1` (Mumbai, India)</span> or <span className="font-semibold text-gray-100">`australia-southeast1` (Sydney)</span> to ensure low latency for your target users.
+              To ensure low latency for your target users, it is recommended to deploy your Firebase project in the <span className="font-semibold text-gray-100">`australia-southeast1` (Sydney)</span> region.
             </p>
           </div>
           

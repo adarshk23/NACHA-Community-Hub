@@ -1,11 +1,10 @@
-
 import React, { createContext, useState, useEffect } from 'react';
 import type { User } from '../types';
 
 interface AuthContextType {
   user: User | null;
   loading: boolean;
-  login: (role: 'user' | 'admin') => void;
+  login: () => void;
   signup: (details: { name: string; email: string; }) => void;
   logout: () => void;
 }
@@ -18,14 +17,6 @@ const mockUser: User = {
   email: 'anjali@example.com',
   avatarUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026706d',
   role: 'user',
-};
-
-const mockAdmin: User = {
-    id: 'a1',
-    name: 'Admin User',
-    email: 'admin@nacha.com',
-    avatarUrl: 'https://i.pravatar.cc/150?u=a042581f4e29026707d',
-    role: 'admin',
 };
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -46,8 +37,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setLoading(false);
   }, []);
 
-  const login = (role: 'user' | 'admin') => {
-    const userToLogin = role === 'admin' ? mockAdmin : mockUser;
+  const login = () => {
+    const userToLogin = mockUser;
     localStorage.setItem('nacha-user', JSON.stringify(userToLogin));
     setUser(userToLogin);
   };

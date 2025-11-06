@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import useAuth from '../hooks/useAuth';
 import { useNavigate, Link } from 'react-router-dom';
@@ -34,7 +33,7 @@ const SignUp: React.FC = () => {
   
   const handleSocialSignUp = () => {
     // For demo, this uses the same mock user login
-    login('user');
+    login();
     navigate('/');
   };
 

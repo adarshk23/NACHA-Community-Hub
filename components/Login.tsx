@@ -1,4 +1,3 @@
-
 import React from 'react';
 import useAuth from '../hooks/useAuth';
 import { useNavigate, Link } from 'react-router-dom';
@@ -36,8 +35,8 @@ const Login: React.FC = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
 
-  const handleLogin = (role: 'user' | 'admin') => {
-    login(role);
+  const handleLogin = () => {
+    login();
     navigate('/');
   };
 
@@ -48,11 +47,11 @@ const Login: React.FC = () => {
         <p className="text-gray-400 mb-8">Connecting the Chhattisgarh NRI Community</p>
         
         <div className="space-y-4">
-          <button onClick={() => handleLogin('user')} className="w-full flex items-center justify-center bg-gray-700 text-gray-100 font-medium py-3 px-4 rounded-lg shadow-md hover:shadow-lg hover:bg-gray-600 transition-all duration-300 border border-gray-600">
+          <button onClick={handleLogin} className="w-full flex items-center justify-center bg-gray-700 text-gray-100 font-medium py-3 px-4 rounded-lg shadow-md hover:shadow-lg hover:bg-gray-600 transition-all duration-300 border border-gray-600">
             <GoogleIcon />
             Sign in with Google
           </button>
-          <button onClick={() => handleLogin('user')} className="w-full flex items-center justify-center bg-gray-800 text-white font-medium py-3 px-4 rounded-lg shadow-md hover:shadow-lg hover:bg-gray-700 transition-all duration-300">
+          <button onClick={handleLogin} className="w-full flex items-center justify-center bg-gray-800 text-white font-medium py-3 px-4 rounded-lg shadow-md hover:shadow-lg hover:bg-gray-700 transition-all duration-300">
             <PasskeyIcon />
             Sign in with Passkey
           </button>
@@ -65,13 +64,6 @@ const Login: React.FC = () => {
               Sign Up
             </Link>
           </p>
-        </div>
-
-        <div className="mt-6 border-t border-gray-700 pt-6 text-sm text-gray-400">
-            <p>For demonstration purposes:</p>
-            <button onClick={() => handleLogin('admin')} className="mt-2 text-orange-600 hover:underline font-semibold">
-                Login as Admin
-            </button>
         </div>
       </div>
     </div>
