@@ -6,6 +6,7 @@ interface AuthContextType {
   user: User | null;
   loading: boolean;
   login: (role: 'user' | 'admin') => void;
+  signup: (details: { name: string; email: string; }) => void;
   logout: () => void;
 }
 
@@ -51,13 +52,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(userToLogin);
   };
 
+  const signup = (details: { name: string; email: string; }) => {
+    const newUser: User = {
+        id: `u${Date.now()}`,
+        name: details.name,
+        email: details.email,
+        avatarUrl: `https://i.pravatar.cc/150?u=${details.email}`,
+        role: 'user',
+    };
+    localStorage.setItem('nacha-user', JSON.stringify(newUser));
+    setUser(newUser);
+  };
+
   const logout = () => {
     localStorage.removeItem('nacha-user');
     setUser(null);
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, signup, logout }}>
       {children}
     </AuthContext.Provider>
   );

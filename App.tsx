@@ -4,6 +4,7 @@ import { HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import useAuth from './hooks/useAuth';
 import Login from './components/Login';
+import SignUp from './components/SignUp';
 import Feed from './components/Feed';
 import AdminPortal from './components/AdminPortal';
 import UserSettings from './components/UserSettings';
@@ -38,6 +39,7 @@ const App: React.FC = () => {
         <HashRouter>
           <Routes>
             <Route path="/login" element={<Login />} />
+            <Route path="/signup" element={<SignUp />} />
             <Route path="/" element={<ProtectedRoute><Feed /></ProtectedRoute>} />
             <Route path="/settings" element={<ProtectedRoute><UserSettings /></ProtectedRoute>} />
             <Route path="/deployment" element={<ProtectedRoute><DeploymentInfo /></ProtectedRoute>} />

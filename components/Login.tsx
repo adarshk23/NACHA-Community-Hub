@@ -1,7 +1,7 @@
 
 import React from 'react';
 import useAuth from '../hooks/useAuth';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 
 const GoogleIcon = () => (
     <svg className="w-5 h-5 mr-2" viewBox="0 0 48 48">
@@ -58,7 +58,16 @@ const Login: React.FC = () => {
           </button>
         </div>
 
-        <div className="mt-8 text-sm text-gray-400">
+        <div className="mt-8 text-center text-sm text-gray-400">
+          <p>
+            Don't have an account?{' '}
+            <Link to="/signup" className="font-semibold text-orange-600 hover:underline">
+              Sign Up
+            </Link>
+          </p>
+        </div>
+
+        <div className="mt-6 border-t border-gray-700 pt-6 text-sm text-gray-400">
             <p>For demonstration purposes:</p>
             <button onClick={() => handleLogin('admin')} className="mt-2 text-orange-600 hover:underline font-semibold">
                 Login as Admin
